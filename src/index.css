@@ -1,0 +1,77 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand */
+  --color-espresso: #4b2118;
+  --color-espresso-hover: #683125;
+  --color-espresso-deep: #2b120e;
+  --color-honey: #ffb84d;
+  --color-honey-soft: #ffebc7;
+  --color-chili: #e94f37;
+  --color-chili-hover: #f36a4a;
+
+  /* Surfaces */
+  --color-canvas: #f1e2d5;
+  --color-cream: #fff8ef;
+  --color-cream-input: #fffaf5;
+  --color-cream-soft: #fff0e2;
+  --color-sand: #f2dfcf;
+  --color-taupe-line: #e9d8ce;
+
+  /* Text */
+  --color-ink-secondary: #75564e;
+  --color-ink-muted: #8e746a;
+  --color-ink-subtle: #aa9186;
+  --color-ink-warm: #6d4035;
+
+  /* Semantic */
+  --color-status-received-bg: #fff0e9;
+  --color-status-received-fg: #e25b32;
+  --color-status-cooking-bg: #fff3ce;
+  --color-status-cooking-fg: #906b00;
+  --color-status-ready-bg: #e8f5ef;
+  --color-status-ready-fg: #27896f;
+  --color-status-done-bg: #f5e8df;
+  --color-danger: #9d3021;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-width: 320px;
+    background-color: var(--color-canvas);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-honey);
+    color: var(--color-espresso);
+  }
+}
+
+.login-glow {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255, 184, 77, 0.24), transparent 31%),
+    radial-gradient(circle at 88% 76%, rgba(233, 79, 55, 0.2), transparent 34%),
+    radial-gradient(circle at 55% 48%, rgba(255, 255, 255, 0.06), transparent 45%);
+}
+
+.login-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(to bottom, black, transparent 38%, transparent 65%, black);
+}
