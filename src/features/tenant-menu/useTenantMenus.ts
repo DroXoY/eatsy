@@ -1,9 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuthStore } from "@/features/auth/authStore";
 import { catalogKeys } from "@/features/catalog/catalogKeys";
+import { kdsKeys } from "@/features/kds/kdsKeys";
 import { tenantKeys } from "@/features/tenant-menu/tenantKeys";
 import { tenantMenuApi, type UpsertMenuPayload } from "@/services/tenantMenuApi";
 import { useToastStore } from "@/shared/components/toastStore";
+import type { KdsOrdersData } from "@/shared/types/api";
 
 export function useTenantMenus() {
   return useQuery({
@@ -25,6 +27,18 @@ export function useToggleTenantStatus() {
       if (user) {
         setUser({ ...user, tenant: updatedTenant });
       }
+      queryClient.setQueryData<KdsOrdersData>(kdsKeys.orders(), (prev) =>
+        prev
+          ? {
+              ...prev,
+              tenant: {
+                ...prev.tenant,
+                ...updatedTenant,
+              },
+            }
+          : prev,
+      );
+      void queryClient.invalidateQueries({ queryKey: kdsKeys.all });
       void queryClient.invalidateQueries({ queryKey: tenantKeys.menus() });
       void queryClient.invalidateQueries({ queryKey: catalogKeys.all });
       pushToast(

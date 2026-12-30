@@ -102,6 +102,14 @@ Detail lengkap temuan dan bukti reproduksi terdokumentasi di [QA_AUDIT_REPORT.md
 
 ---
 
+### REV-08 — Sinkronisasi Instan Badge `STAN BUKA / STAN TUTUP` pada Header KDS (`/tenant`)
+- **Masalah:** Ketika tenant mengklik tombol **Tutup stan** atau **Buka stan** di halaman `/tenant`, badge status `STAN BUKA · 08.00–16.00` di bagian atas tidak langsung berubah dan baru memperbarui setelah halaman di-refresh.
+- **Akar Penyebab:** `useToggleTenantStatus()` hanya menginvalidasi `tenantKeys.menus()` dan `catalogKeys.all`, tanpa memperbarui/menginvalidasi cache query `kdsKeys.orders()` yang digunakan `TenantDashboardPage`.
+- **Perubahan:**
+  - `src/features/tenant-menu/useTenantMenus.ts`: Memperbarui cache `kdsKeys.orders()` secara langsung via `queryClient.setQueryData()` dan menginvalidasi `kdsKeys.all` saat `onSuccess`, sehingga badge status stan dan label tombol berubah seketika tanpa perlu refresh.
+
+---
+
 ## 3. Hasil Verifikasi Akhir
 
 Seluruh pemeriksaan otomatis pasca-revisi lulus tanpa error maupun warning:
