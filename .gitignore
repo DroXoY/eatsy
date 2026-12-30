@@ -11,6 +11,7 @@ vite.config.*.timestamp-*
 # Environment Files (keep .env.example tracked)
 .env*
 !.env.example
+!.env.docker.example
 !/backend/.env.example
 
 # Logs & Temp Files
@@ -30,3 +31,6 @@ Thumbs.db
 /backend/storage/logs/*.log
 /backend/public/storage
 /backend/public/hot
+
+# Local Deployment Guide
+docs/panduan_deployment_home_vps.md

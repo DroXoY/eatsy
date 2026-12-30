@@ -31,10 +31,22 @@ function getReverbConfig() {
     return null;
   }
 
+  const isProd = import.meta.env.PROD;
+  const hasWindow = typeof window !== "undefined";
+  const isHttpsPage = hasWindow && window.location.protocol === "https:";
+
+  const defaultHost = isProd && hasWindow ? window.location.hostname : "127.0.0.1";
+  const defaultScheme = isProd ? (isHttpsPage ? "https" : "http") : "http";
+  const defaultPort = isProd
+    ? isHttpsPage
+      ? 443
+      : Number(hasWindow && window.location.port ? window.location.port : 80)
+    : 6001;
+
   const key = (import.meta.env.VITE_REVERB_APP_KEY as string | undefined) || "eatsy-local-key";
-  const host = (import.meta.env.VITE_REVERB_HOST as string | undefined) || "127.0.0.1";
-  const port = Number((import.meta.env.VITE_REVERB_PORT as string | undefined) || "6001");
-  const scheme = (import.meta.env.VITE_REVERB_SCHEME as string | undefined) || "http";
+  const host = (import.meta.env.VITE_REVERB_HOST as string | undefined) || defaultHost;
+  const port = Number((import.meta.env.VITE_REVERB_PORT as string | undefined) || String(defaultPort));
+  const scheme = (import.meta.env.VITE_REVERB_SCHEME as string | undefined) || defaultScheme;
 
   return { key, host, port, scheme };
 }
